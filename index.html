@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Ejecutivo - Gimnasio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/raw-colors.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="topbar shadow-sm">
+    <div class="container-fluid dashboard-shell">
+      <div class="topbar-inner">
+        <div>
+          <div class="topbar-kicker">Panel ejecutivo · Gimnasio</div>
+          <h1 class="page-title mb-1" id="dashboard_title">Dashboard Gimnasio</h1>
+          <p class="page-subtitle mb-0">Seguimiento de ingresos, clientes, asistencia y capacidad operativa 2025.</p>
+        </div>
+        <div class="topbar-right">
+          <nav class="breadcrumb-shell" aria-label="breadcrumb">
+            <span>Home</span>
+            <span class="breadcrumb-sep">/</span>
+            <span>Gimnasio</span>
+            <span class="breadcrumb-sep">/</span>
+            <span id="dashboard_year_badge">Año —</span>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid dashboard-shell dashboard-main">
+    <section class="row g-3 g-xl-4 dashboard-grid">
+
+      <!-- 4 TARJETAS DE VALOR -->
+      <div class="col-xl-3 col-sm-6">
+        <div class="metric-card metric-cyan">
+          <div class="metric-card-main">
+            <div>
+              <div class="metric-number" id="kpi_total_ingresos">—</div>
+              <div class="metric-label">Total de ingresos</div>
+            </div>
+            <div class="metric-icon"><i class="bi bi-cash-stack"></i></div>
+          </div>
+          <div class="metric-footer">Ingresos anuales · S/</div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-sm-6">
+        <div class="metric-card metric-lime">
+          <div class="metric-card-main">
+            <div>
+              <div class="metric-number" id="kpi_clientes_activos">—</div>
+              <div class="metric-label">Clientes activos</div>
+            </div>
+            <div class="metric-icon"><i class="bi bi-people-fill"></i></div>
+          </div>
+          <div class="metric-footer">Total de membresías activas</div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-sm-6">
+        <div class="metric-card metric-purple">
+          <div class="metric-card-main">
+            <div>
+              <div class="metric-number" id="kpi_nuevos_clientes">—</div>
+              <div class="metric-label">Nuevos clientes</div>
+            </div>
+            <div class="metric-icon"><i class="bi bi-person-plus-fill"></i></div>
+          </div>
+          <div class="metric-footer">Captación del período</div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-sm-6">
+        <div class="metric-card metric-fuchsia">
+          <div class="metric-card-main">
+            <div>
+              <div class="metric-number" id="kpi_tasa_abandono">—</div>
+              <div class="metric-label">Tasa de abandono</div>
+            </div>
+            <div class="metric-icon"><i class="bi bi-person-dash-fill"></i></div>
+          </div>
+          <div class="metric-footer">Promedio anual · %</div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO 1: Tendencia de ingresos (línea) — ancho completo -->
+      <div class="col-xl-12">
+        <div class="panel-card panel-weekly h-100">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-title-icon accent-cyan"><i class="bi bi-graph-up"></i></div>
+              <h5 class="panel-title">Tendencia de ingresos</h5>
+            </div>
+            <div class="panel-tools">
+              <span class="panel-tag panel-tag-cyan">Línea</span>
+            </div>
+          </div>
+          <div id="chart_tendencia_ingresos" class="chart-box hero-box"></div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO 2: Clientes por mes (columnas) -->
+      <div class="col-xl-6">
+        <div class="panel-card panel-clients h-100">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-title-icon accent-lime"><i class="bi bi-person-plus-fill"></i></div>
+              <h5 class="panel-title">Clientes por mes</h5>
+            </div>
+            <div class="panel-tools">
+              <span class="panel-tag panel-tag-lime">Columnas</span>
+            </div>
+          </div>
+          <div id="chart_clientes_por_mes" class="chart-box compact-box"></div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO 3: Activos vs Recurrentes (columnas apiladas) -->
+      <div class="col-xl-6">
+        <div class="panel-card panel-gauge h-100">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-title-icon accent-purple"><i class="bi bi-people-fill"></i></div>
+              <h5 class="panel-title">Clientes activos vs recurrentes</h5>
+            </div>
+            <div class="panel-tools">
+              <span class="panel-tag panel-tag-purple">Columnas apiladas</span>
+            </div>
+          </div>
+          <div id="chart_activos_vs_recurrentes" class="chart-box compact-box"></div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO 4: Asistencia vs Faltas (área) -->
+      <div class="col-xl-7">
+        <div class="panel-card panel-mix h-100">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-title-icon accent-fuchsia"><i class="bi bi-calendar-check-fill"></i></div>
+              <h5 class="panel-title">Asistencia vs faltas de clientes</h5>
+            </div>
+            <div class="panel-tools">
+              <span class="panel-tag panel-tag-fuchsia">Área</span>
+            </div>
+          </div>
+          <div id="chart_asistencia_vs_faltas" class="chart-box compact-box"></div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO 7: Eventos operativos vs digitales (pie) -->
+      <div class="col-xl-5">
+        <div class="panel-card panel-regional h-100">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-title-icon accent-orange"><i class="bi bi-pie-chart-fill"></i></div>
+              <h5 class="panel-title">Eventos operativos vs digitales</h5>
+            </div>
+            <div class="panel-tools">
+              <span class="panel-tag panel-tag-orange">Pie</span>
+            </div>
+          </div>
+          <div id="chart_eventos_pie" class="chart-box compact-box"></div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO 5: Capacidad vs Uso (columna + línea) -->
+      <div class="col-xl-6">
+        <div class="panel-card panel-weekly h-100">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-title-icon accent-orange"><i class="bi bi-bar-chart-line-fill"></i></div>
+              <h5 class="panel-title">Disponibilidad de capacidad vs uso de capacidad</h5>
+            </div>
+            <div class="panel-tools">
+              <span class="panel-tag panel-tag-orange">Columna + Línea</span>
+            </div>
+          </div>
+          <div id="chart_capacidad_vs_uso" class="chart-box compact-box"></div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO 6: Ingreso promedio vs Costo adquisición (columnas) -->
+      <div class="col-xl-6">
+        <div class="panel-card panel-mix h-100">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-title-icon accent-cyan"><i class="bi bi-currency-dollar"></i></div>
+              <h5 class="panel-title">Ingresos promedio por cliente vs costo de adquisición</h5>
+            </div>
+            <div class="panel-tools">
+              <span class="panel-tag panel-tag-cyan">Columnas</span>
+            </div>
+          </div>
+          <div id="chart_ingreso_vs_costo" class="chart-box compact-box"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="dashboard-footer text-center">
+    <small>© 2026 · Dashboard Gimnasio · Panel ejecutivo</small>
+  </footer>
+
+  <script src="assets/js/hightcharts.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
